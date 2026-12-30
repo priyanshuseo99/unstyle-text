@@ -1,0 +1,8 @@
+{
+  "name": "unstyle-text",
+  "version": "1.0.0",
+  "description": "Turn fancy Unicode text back into plain letters for search, moderation and accessibility.",
+  "main": "unstyle-text.js",
+  "scripts": { "test": "node test.js" },
+  "license": "MIT"
+}

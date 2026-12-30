@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>unstyle-text: turn fancy text back into plain letters</title>
+<meta name="description" content="Paste stylish Unicode text and get plain letters back. A small open-source JavaScript library for search, moderation and screen readers.">
+<style>
+body{font:17px/1.6 system-ui,sans-serif;max-width:700px;margin:0 auto;padding:32px 18px 60px;color:#23302b;background:#f7faf7}
+h1{line-height:1.2;margin:0 0 8px}h2{margin-top:38px}label{font-weight:600}
+textarea,output{display:block;font:inherit;width:100%;box-sizing:border-box;padding:12px;border:2px solid #23302b;border-radius:8px;background:#fff;min-height:84px;margin:6px 0 14px;overflow-wrap:anywhere;white-space:pre-wrap}
+button{font:inherit;padding:9px 16px;border:0;border-radius:8px;background:#1f6b4a;color:#fff;cursor:pointer}
+pre{background:#23302b;color:#f1f5f0;padding:14px;border-radius:8px;overflow-x:auto}a{color:#1f6b4a}
+</style>
+</head>
+<body>
+<h1>unstyle-text</h1>
+<p>Paste stylish text and get plain letters back. <a href="https://github.com/priyanshuseo99/unstyle-text">Source on GitHub</a>, MIT licence. Nothing you paste leaves this page.</p>
+<label for="t">Stylish text</label>
+<textarea id="t">𝓡𝓲𝔂𝓪 ʀɪʏᴀ 🆁🅸🆈🅰 s̶a̶l̶e̶ café नमस्ते</textarea>
+<label for="o">Plain text</label>
+<output id="o" for="t"></output>
+<button type="button" id="c">Copy plain text</button>
+
+<h2>Who needs this?</h2>
+<ul>
+<li><b>Search:</b> a member called 𝓡𝓲𝔂𝓪 is invisible to someone who types “riya”. Store a plain copy of the name and search that.</li>
+<li><b>Moderation:</b> blocked words get past a filter when they are written in bold cursive.</li>
+<li><b>Screen readers:</b> styled letters may be read one by one. Plain text can go into the aria-label.</li>
+</ul>
+
+<h2>What normalize() misses</h2>
+<p>JavaScript has a built-in step, <code>text.normalize('NFKC')</code>. It turns bold, script and full-width letters into plain ones. It does not change small capitals, black squares, black circles or struck-through text, because Unicode treats those as separate characters. The library adds them and leaves real accents and Indian scripts as they are.</p>
+<pre>'ʀɪʏᴀ'.normalize('NFKC')      // still 'ʀɪʏᴀ'
+unstyleText.unstyle('ʀɪʏᴀ')   // 'riya'</pre>
+
+<h2>The other direction</h2>
+<p>To make stylish text instead, use my free <a href="https://aestheticsfont.in/">aesthetic font</a> site.</p>
+<script src="unstyle-text.js"></script>
+<script>
+var t=document.getElementById('t'),o=document.getElementById('o'),c=document.getElementById('c');
+function draw(){o.textContent=unstyleText.unstyle(t.value)}
+t.addEventListener('input',draw);draw();
+c.addEventListener('click',function(){navigator.clipboard.writeText(o.textContent).then(function(){c.textContent='Copied';setTimeout(function(){c.textContent='Copy plain text'},1200)})});
+</script>
+</body>
+</html>
